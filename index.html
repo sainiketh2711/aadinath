@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b16">
+<title>Aadinath — The Always-There Chronicles</title>
+<meta name="description" content="An illustrated field journal for the friend who shows up when someone needs him.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+
+:root{--bg:#eee1c4;--panel:#f8f0dc;--ink:#30271d;--muted:#786b57;--accent:#8b5428;--accent2:#476044;--line:#cbb894}
+body{background-color:#e7d8b8;background-image:repeating-linear-gradient(0deg,#00000005 0 1px,transparent 1px 5px);color:var(--ink);font-family:Georgia,serif}
+.hero{background:linear-gradient(120deg,#f7eddaee,#e7d8b8ee),repeating-linear-gradient(45deg,#9b784322 0 2px,transparent 2px 9px);border:10px double #a88b60}
+h1,.section h2{font-family:Georgia,serif;font-style:italic}.eyebrow{color:#6c7448}.card,.section,.letter{background:#f8f0dc;border:1px solid #cbb894;box-shadow:5px 7px 0 #a98c5e44}
+.photo-slot{border:2px dashed #9c784d;background:#eee0c2}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;line-height:1.75;font-size:16px}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:99}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px clamp(16px,5vw,64px);backdrop-filter:blur(18px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;letter-spacing:.12em;font-size:.78rem}nav a{text-decoration:none;color:var(--muted);font-size:.85rem;margin-left:16px}
+.hero{min-height:90vh;display:grid;place-items:center;text-align:center;padding:90px 22px 120px;position:relative}
+.hero-inner{max-width:900px;position:relative;z-index:2}.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.25em;text-transform:uppercase}
+h1{font-size:clamp(3rem,9vw,7.5rem);line-height:1.02;margin:18px 0 24px}.hero p{max-width:720px;margin:0 auto;color:var(--muted);font-size:clamp(1.05rem,2vw,1.25rem)}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.btn,.choice{border:1px solid var(--line);padding:12px 20px;border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;transition:.25s}
+.btn.primary{background:var(--accent);color:#08101d;border-color:transparent;font-weight:800}.btn:hover,.choice:hover{transform:translateY(-3px);box-shadow:0 8px 25px #0002}
+main{max-width:1050px;margin:auto;padding:20px clamp(16px,4vw,42px) 100px}
+.intro-panel{padding:30px;margin:-45px auto 70px;position:relative;z-index:3;max-width:850px;border-radius:20px}
+.section{padding:clamp(26px,5vw,55px);margin:38px 0;border-radius:18px;scroll-margin-top:85px}
+.chapter-label{font-size:.7rem;letter-spacing:.2em;font-weight:800;color:var(--accent);margin-bottom:16px}
+.section h2{font-size:clamp(2rem,5vw,3.5rem);line-height:1.15;margin:0 0 22px}
+.section p,.letter p{font-size:1.08rem;max-width:75ch;white-space:normal}
+.chapter-foot{display:flex;justify-content:space-between;color:var(--muted);margin-top:30px;font-size:.8rem}
+.section:nth-of-type(even){transform:translateX(0)}.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}.card{padding:24px;border-radius:16px}.card h3{margin:8px 0}.card p{color:var(--muted);font-size:.95rem}.award-icon{font-size:1.8rem;color:var(--accent)}
+.section-heading{font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;margin:10px 0 14px}.muted{color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:26px}
+.photo-slot{min-height:245px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;border-radius:16px;overflow:hidden;text-align:center;padding:18px;cursor:pointer;transition:.25s}
+.photo-slot:hover{transform:translateY(-4px) rotate(-.5deg)}.photo-slot input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:4}
+.photo-slot img{display:none;width:100%;height:220px;object-fit:cover;border-radius:10px}.photo-slot.has-image img{display:block}.photo-slot.has-image .photo-placeholder{display:none}
+.photo-placeholder{display:flex;flex-direction:column;gap:8px;color:var(--muted)}.photo-placeholder b{color:var(--accent);font-size:1.05rem}.photo-caption{display:block;margin-top:10px;font-size:.85rem;color:var(--muted);outline:none;z-index:5}
+.letter{padding:clamp(28px,6vw,65px);border-radius:20px;margin:45px 0}.letter h2{font-size:clamp(2rem,5vw,3.6rem);margin-top:0}.letter-sign{font-family:Georgia,serif;font-style:italic;font-size:1.5rem;color:var(--accent);margin-top:30px}
+.quiz-box{padding:28px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}.choices{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.choice.selected{background:var(--accent);color:#08101d;border-color:transparent}#quiz-result{min-height:50px;color:var(--accent);font-weight:700}
+footer{text-align:center;padding:65px 20px 90px;border-top:1px solid var(--line);color:var(--muted)}footer strong{display:block;font-size:clamp(1.7rem,4vw,3rem);color:var(--ink);margin-bottom:10px}
+.top-link{position:fixed;bottom:20px;right:20px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:50%;width:48px;height:48px;z-index:40}
+.music-panel{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.music-panel input{max-width:220px}
+@media(max-width:640px){nav{padding:10px 14px}nav .navlinks a{margin-left:8px;font-size:.75rem}.hero{min-height:80vh;padding-top:70px}.intro-panel{margin-top:-28px}.section{margin:24px 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<nav><div class="brand">AADINATH · A WORLD MADE FOR YOU</div><div class="navlinks"><a href="#chapters">Explore</a><a href="#photos">Photos</a><a href="#letter">Letter</a></div></nav>
+<header class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">A PERSONAL WORLD · CREATED WITH APPRECIATION</div>
+  <h1>The Always-There Chronicles</h1>
+  <p>An illustrated field journal for the friend who shows up when someone needs him.</p>
+  <div class="actions"><a class="btn primary" href="#begin">Enter your world ✦</a><button class="btn" id="surprise">A little surprise</button></div>
+ </div>
+</header>
+<main>
+ <section class="intro-panel card" id="begin"><div class="chapter-label">A NOTE BEFORE YOU EXPLORE</div><p>There are people who wait until they are called. And then there are people who notice that someone might need them and simply show up. This journal is for that kind of friend.</p><p class="muted">Take your time. There are chapters, little discoveries, photo spaces and a letter waiting near the end.</p></section>
+ <section class="section reveal" id="chapters"><div class="chapter-label">YOUR STORY · THE CHAPTERS</div><h2 class="section-heading">Take the long way through.</h2><p class="muted">This isn't meant to be rushed. Each chapter holds a different thought, and the final letter is worth reaching.</p></section>
+ 
+        <section class="section reveal" id="chapter-1">
+          <div class="chapter-label">CHAPTER 01 · AADINATH</div>
+          <h2>The first page</h2>
+          <p>Every good journal begins with a reason to turn the page. This one begins with a quality that sounds simple until you try to find it everywhere: being there. Not for attention, not for a reward, but because somebody needs a friend.</p>
+          <div class="chapter-foot"><span>✦</span><span>01 / 09</span></div>
+        </section>
+        <section class="section reveal" id="chapter-2">
+          <div class="chapter-label">CHAPTER 02 · AADINATH</div>
+          <h2>A friend to many</h2>
+          <p>You are a good friend to people around you. If you think someone needs you, you will be there. That says something about the way you see friendship. It means you don&#39;t treat care like a transaction. You don&#39;t always wait for a perfect invitation before making an effort.</p>
+          <div class="chapter-foot"><span>✦</span><span>02 / 09</span></div>
+        </section>
+        <section class="section reveal" id="chapter-3">
+          <div class="chapter-label">CHAPTER 03 · AADINATH</div>
+          <h2>The map of showing up</h2>
+          <p>Imagine a map with no borders and no fixed destination. Every little marker is a moment when someone needed company, help, encouragement or simply another person nearby. The important thing is not how dramatic the moment looked. It is that you were willing to be present.</p>
+          <div class="chapter-foot"><span>✦</span><span>03 / 09</span></div>
+        </section>
+        <section class="section reveal" id="chapter-4">
+          <div class="chapter-label">CHAPTER 04 · AADINATH</div>
+          <h2>The quiet work of being dependable</h2>
+          <p>Being dependable is not always exciting. Sometimes it means listening to the same worry twice. Sometimes it means making time when your day is already full. Sometimes it means noticing the person who has gone quiet. Those things rarely become stories people tell loudly, but they make a friendship feel real.</p>
+          <div class="chapter-foot"><span>✦</span><span>04 / 09</span></div>
+        </section>
+        <section class="section reveal" id="chapter-5">
+          <div class="chapter-label">CHAPTER 05 · AADINATH</div>
+          <h2>A reminder for the helper</h2>
+          <p>Even the person everyone can call needs people they can call. You are allowed to be unavailable sometimes. You are allowed to rest. Your value is not measured by how many problems you solve or how quickly you respond. Friendship should hold you, too.</p>
+          <div class="chapter-foot"><span>✦</span><span>05 / 09</span></div>
+        </section>
+        <section class="section reveal" id="chapter-6">
+          <div class="chapter-label">CHAPTER 06 · AADINATH</div>
+          <h2>The people-shaped impact</h2>
+          <p>You may never know every small difference you make. Someone might remember that you came through on an ordinary day. Someone might feel less alone because you chose to be there. A little kindness can travel further than the person who started it ever gets to see.</p>
+          <div class="chapter-foot"><span>✦</span><span>06 / 09</span></div>
+        </section>
+        <section class="section reveal" id="chapter-7">
+          <div class="chapter-label">CHAPTER 07 · AADINATH</div>
+          <h2>Field notes: what I admire</h2>
+          <p>I admire that you think about whether someone needs you. I admire the instinct to show up. I admire the fact that being a good friend is not just a label for you; it is something you try to practise. It is a meaningful quality, and I hope you never mistake it for something ordinary.</p>
+          <div class="chapter-foot"><span>✦</span><span>07 / 09</span></div>
+        </section>
+        <section class="section reveal" id="chapter-8">
+          <div class="chapter-label">CHAPTER 08 · AADINATH</div>
+          <h2>A letter tucked into the journal</h2>
+          <p>Aadinath, this is a small thank-you for being a good friend to people. You have a way of making yourself available when someone needs you, and that is not a small thing. I hope you also find people who show up for you without being asked. I hope you get the same care you give, and I hope you never feel that you have to be everyone&#39;s solution to deserve a place in their lives.</p>
+          <div class="chapter-foot"><span>✦</span><span>08 / 09</span></div>
+        </section>
+        <section class="section reveal" id="chapter-9">
+          <div class="chapter-label">CHAPTER 09 · AADINATH</div>
+          <h2>The last map marker</h2>
+          <p>The last marker on this map is not a destination. It is a reminder: the people who show up matter. And the people who show up for them matter just as much.</p>
+          <div class="chapter-foot"><span>✦</span><span>09 / 09</span></div>
+        </section>
+ <section class="section reveal" id="awards"><div class="chapter-label">THE HONOURS WALL</div><h2 class="section-heading">A few titles you have earned.</h2><p class="muted">These are playful, personal and awarded with genuine appreciation.</p><div class="grid"><div class="award card"><span class="award-icon">✦</span><h3>The Reliable Compass</h3><p>Officially unofficial. Personally awarded. Permanently appreciated.</p></div><div class="award card"><span class="award-icon">✦</span><h3>First-Responder Friend</h3><p>Officially unofficial. Personally awarded. Permanently appreciated.</p></div><div class="award card"><span class="award-icon">✦</span><h3>The Open-Door Award</h3><p>Officially unofficial. Personally awarded. Permanently appreciated.</p></div><div class="award card"><span class="award-icon">✦</span><h3>A Friend for the Whole Crew</h3><p>Officially unofficial. Personally awarded. Permanently appreciated.</p></div></div></section>
+ <section class="section reveal" id="quiz"><div class="chapter-label">INTERACTIVE DETOUR</div><h2 class="section-heading">Choose your emblem.</h2><p class="muted">Pick the one that feels most like you. There is no wrong answer.</p><div class="quiz-box"><div class="choices"><button class="choice" data-choice="0">A compass pointing toward people</button><button class="choice" data-choice="1">A warm open door</button><button class="choice" data-choice="2">A map full of small acts of care</button></div><div id="quiz-result">Your emblem is waiting to be chosen.</div></div></section>
+ <section class="section reveal" id="photos"><div class="chapter-label">YOUR PERSONAL PHOTO WALL</div><h2 class="section-heading">Some spaces for our pictures.</h2><p class="muted">These frames are waiting for your photos. Tap any frame to add a picture from your device. Captions can be edited too. Photos are previewed locally in your browser and are not uploaded anywhere.</p><div class="gallery">
+      
+ <section class="letter reveal" id="letter"><div class="chapter-label">A LETTER · PLEASE READ THIS PART</div><h2>Something I wanted you to know.</h2><p>Aadinath, this is a small thank-you for being a good friend to people. You have a way of making yourself available when someone needs you, and that is not a small thing. I hope you also find people who show up for you without being asked. I hope you get the same care you give, and I hope you never feel that you have to be everyone&#39;s solution to deserve a place in their lives.</p><p>The last marker on this map is not a destination. It is a reminder: the people who show up matter. And the people who show up for them matter just as much.</p><div class="letter-sign">— From your friend, SAI</div></section>
+</main>
+<footer><strong>May the care you give find its way back to you, from people who show up just as sincerely.</strong><span>Made with time, thought and appreciation. · Aadinath</span><p><a href="#begin">Return to the beginning ↑</a></p></footer>
+<button class="top-link" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<script>
+const progress=document.getElementById('progress');
+window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max?scrollY/max*100:0)+'%'});
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.querySelectorAll('.photo-slot input').forEach(input=>input.addEventListener('change',e=>{
+ const file=e.target.files[0];if(!file)return;const slot=e.target.closest('.photo-slot');const img=slot.querySelector('img');const old=img.dataset.url;if(old)URL.revokeObjectURL(old);const url=URL.createObjectURL(file);img.src=url;img.dataset.url=url;slot.classList.add('has-image');
+}));
+document.querySelectorAll('.choice').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');
+ const responses=["A compass pointing toward people", "A warm open door", "A map full of small acts of care"];document.getElementById('quiz-result').textContent='Your emblem: '+responses[Number(btn.dataset.choice)]+'. A fitting choice for someone worth celebrating.';
+}));
+document.getElementById('surprise').addEventListener('click',()=>{
+ const messages=["May the care you give find its way back to you, from people who show up just as sincerely.", "You are appreciated more than a quick message can say.", "This little world exists because you matter."];
+ alert(messages[Math.floor(Math.random()*messages.length)]);
+});
+const audio=document.getElementById('audio'),musicFile=document.getElementById('musicFile'),musicStatus=document.getElementById('musicStatus');
+musicFile.addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;audio.src=URL.createObjectURL(file);musicStatus.textContent=file.name;audio.play().catch(()=>musicStatus.textContent='Press Play / Pause to start');});
+document.getElementById('playMusic').addEventListener('click',()=>{if(!audio.src){musicStatus.textContent='Choose an audio file first';return}if(audio.paused)audio.play();else audio.pause();});
+</script>
+</body></html>
